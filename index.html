@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c0d16">
+  <meta name="description" content="Романтическая открытка с комплиментами для Адель.">
+  <title>Адель — тебе письмо</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23551a2b'/%3E%3Cpath fill='%23f7c9c5' d='M12 19.1 10.8 18C6.4 14 3.8 11.5 3.8 8.5 3.8 6 5.8 4 8.3 4c1.5 0 2.9.7 3.7 1.9C12.8 4.7 14.2 4 15.7 4 18.2 4 20.2 6 20.2 8.5c0 3-2.6 5.5-7 9.5L12 19.1Z'/%3E%3C/svg%3E">
+  <script>document.documentElement.className = 'js';</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="card.css">
+  <noscript><style>.intro,.next-btn,.auto-toggle,.share-btn,.key-hint,.progress,.actions,.heart-hint{display:none!important}body.is-locked{height:auto!important;overflow:auto!important}.heart-btn{cursor:default!important;pointer-events:none!important}</style></noscript>
+</head>
+<body class="is-locked">
+
+  <!-- SVG-спрайт -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 21.1 10.6 19.8C5.5 15.2 2.2 12.2 2.2 8.5 2.2 5.4 4.6 3 7.7 3c1.7 0 3.4.8 4.3 2.1C12.9 3.8 14.6 3 16.3 3c3.1 0 5.5 2.4 5.5 5.5 0 3.7-3.3 6.7-8.4 11.3L12 21.1Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="i-share" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M8.2 5.5h2.6v13H8.2zM13.2 5.5h2.6v13h-2.6z"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M8.4 5.3v13.4c0 .6.7 1 1.2.7l10.2-6.7c.5-.3.5-1 0-1.3L9.6 4.6c-.5-.3-1.2.1-1.2.7Z"/>
+    </symbol>
+    <symbol id="i-sprig" viewBox="0 0 260 260">
+      <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-8 270C44 212 104 150 182 86c24-20 50-36 84-44"/>
+        <path fill="currentColor" fill-opacity=".07" d="M48 204C20 196 4 172 4 144c30 12 46 32 44 60Z"/>
+        <path fill="currentColor" fill-opacity=".07" d="M86 158c26 0 48-14 60-40-28 2-50 16-60 40Z"/>
+        <path fill="currentColor" fill-opacity=".07" d="M118 124c-26-2-44-22-48-48 28 8 46 24 48 48Z"/>
+        <path fill="currentColor" fill-opacity=".07" d="M160 104c24-2 44-18 54-42-26 4-46 20-54 42Z"/>
+        <path fill="currentColor" fill-opacity=".07" d="M194 76c-20-6-32-24-30-46 22 12 32 28 30 46Z"/>
+        <path fill="currentColor" fill-opacity=".07" d="M226 55c18-1 32-13 40-29-18 2-32 12-40 29Z"/>
+        <path d="M-8 270c38-30 72-42 116-38-30 12-56 28-72 44"/>
+        <path fill="currentColor" fill-opacity=".07" d="M44 240c-20-12-28-32-24-52 22 14 30 32 24 52Z"/>
+        <path fill="currentColor" fill-opacity=".07" d="M78 230c16-18 22-36 18-56-18 16-24 36-18 56Z"/>
+        <path d="M128 102c8 8 8 20 0 28m-12-6c8 4 16 4 24 0"/>
+        <circle cx="128" cy="114" r="2.2" fill="currentColor"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- Фон -->
+  <div class="bg" aria-hidden="true">
+    <span class="bg__orb bg__orb--1"></span>
+    <span class="bg__orb bg__orb--2"></span>
+    <span class="bg__orb bg__orb--3"></span>
+    <svg class="bg__sprig bg__sprig--left"><use href="#i-sprig"/></svg>
+    <svg class="bg__sprig bg__sprig--right"><use href="#i-sprig"/></svg>
+    <div class="petals" id="petals"></div>
+  </div>
+
+  <!-- Конверт-превью -->
+  <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle">
+    <div class="intro__stars" id="introStars" aria-hidden="true"></div>
+    <div class="intro__halo" aria-hidden="true"></div>
+    <div class="intro__inner">
+      <p class="intro__kicker"><span></span>только для тебя<span></span></p>
+      <p class="intro__title" id="introTitle">Адель, <em>тебе письмо</em></p>
+      <p class="intro__lead">Здесь — самые тёплые слова, которые я хочу сказать только тебе.</p>
+
+      <div class="envelope-stage">
+        <button class="envelope" id="envelope" type="button" aria-label="Открыть письмо для Адель">
+          <span class="envelope__back" aria-hidden="true"></span>
+          <span class="envelope__letter" aria-hidden="true">
+            <span class="envelope__to">Адель,</span>
+            <span class="envelope__rule"></span>
+            <span class="envelope__line" style="--w:86%"></span>
+            <span class="envelope__line" style="--w:68%"></span>
+            <span class="envelope__line" style="--w:78%"></span>
+            <span class="envelope__tiny-heart">♥</span>
+          </span>
+          <span class="envelope__front" aria-hidden="true"></span>
+          <span class="envelope__flap" aria-hidden="true"><span class="envelope__seal">А</span></span>
+        </button>
+      </div>
+
+      <button class="open-btn" id="openBtn" type="button">
+        <span>Открыть письмо</span>
+        <svg class="icon icon--heart" aria-hidden="true"><use href="#i-heart"/></svg>
+      </button>
+      <p class="intro__hint">нажми на конверт или кнопку</p>
+    </div>
+  </div>
+
+  <!-- Открытка -->
+  <div class="page" id="page">
+    <main class="postcard" id="postcard" aria-label="Открытка для Адель">
+
+      <section class="visual" aria-label="Адель">
+        <svg class="sprig sprig--tr" aria-hidden="true"><use href="#i-sprig"/></svg>
+        <svg class="sprig sprig--bl" aria-hidden="true"><use href="#i-sprig"/></svg>
+
+        <p class="visual__kicker"><span></span>только для тебя<span></span></p>
+
+        <div class="hero">
+          <div class="hero__top">
+            <div class="halo" aria-hidden="true">
+              <span class="halo__ring"></span>
+              <span class="halo__ring halo__ring--inner"></span>
+              <span class="halo__orbit"><i></i></span>
+            </div>
+            <span class="spark spark--1" aria-hidden="true"></span>
+            <span class="spark spark--2" aria-hidden="true"></span>
+            <span class="spark spark--3" aria-hidden="true"></span>
+            <span class="spark spark--4" aria-hidden="true"></span>
+            <h1 class="name">Адель</h1>
+          </div>
+
+          <p class="hero__sub">ты — моё вдохновение</p>
+
+          <div class="heart-stage">
+            <span class="heart-whisper" id="heartWhisper" aria-hidden="true"></span>
+            <button class="heart-btn" id="heartBtn" type="button" aria-label="Нажми на сердце — и получи букет сердец">
+              <span class="heart-btn__pulse" aria-hidden="true"></span>
+              <svg class="heart-btn__icon" viewBox="0 0 24 24" aria-hidden="true">
+                <defs>
+                  <linearGradient id="heartFill" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#ffe2da"/>
+                    <stop offset=".45" stop-color="#f6a8ae"/>
+                    <stop offset="1" stop-color="#d8697f"/>
+                  </linearGradient>
+                </defs>
+                <path d="M12 21.1 10.6 19.8C5.5 15.2 2.2 12.2 2.2 8.5 2.2 5.4 4.6 3 7.7 3c1.7 0 3.4.8 4.3 2.1C12.9 3.8 14.6 3 16.3 3c3.1 0 5.5 2.4 5.5 5.5 0 3.7-3.3 6.7-8.4 11.3L12 21.1Z" fill="url(#heartFill)"/>
+              </svg>
+            </button>
+            <span class="heart-hint">нажми на сердце</span>
+          </div>
+        </div>
+
+        <p class="visual__foot"><span></span>написано сердцем<span></span></p>
+      </section>
+
+      <section class="letter" aria-label="Комплименты для Адель">
+        <header class="letter__top">
+          <p class="letter__eyebrow">слова, которые я берегу для тебя</p>
+          <button class="share-btn" id="shareBtn" type="button" aria-label="Поделиться открыткой">
+            <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
+            <span>Поделиться</span>
+          </button>
+        </header>
+
+        <p class="salutation">Адель, <em>послушай…</em></p>
+
+        <div class="quote-area">
+          <span class="quote-area__mark" aria-hidden="true">“</span>
+          <div class="quote-content" id="quoteContent">
+            <p class="quote-tag"><span class="quote-tag__dot" aria-hidden="true"></span><span id="quoteTag">о твоей улыбке</span></p>
+            <blockquote class="quote-text" id="quoteText">Твоя улыбка делает обычные дни особенными. Она — как солнечный луч: стоит ей появиться, и всё вокруг становится теплее.</blockquote>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="counter" aria-hidden="true"><strong id="currentNum">01</strong><span class="counter__sep">/</span><span id="totalNum">12</span></span>
+          <div class="progress" aria-hidden="true"><span class="progress__fill" id="progressFill"></span></div>
+          <span class="key-hint" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>
+          <button class="auto-toggle" id="autoToggle" type="button" data-state="playing" aria-label="Приостановить автоматическую смену комплиментов" title="Автопоказ комплиментов">
+            <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            <svg class="icon icon--play" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button class="next-btn" id="nextBtn" type="button">
+            <span class="next-btn__heart"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <span>Ещё комплимент</span>
+            <svg class="icon next-btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <span class="actions__note">у меня их для тебя гораздо больше</span>
+        </div>
+
+        <footer class="letter__foot">
+          <p class="signature">
+            <span class="signature__text">с любовью,</span>
+            <svg class="signature__flourish" viewBox="0 0 120 14" aria-hidden="true"><path d="M2 9C26 2 48 12 70 6c16-4 30-4 48 1" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+            <svg class="icon signature__heart" aria-hidden="true"><use href="#i-heart"/></svg>
+          </p>
+          <p class="postscript"><em>P.S.</em> Ты прекрасна.<br>Особенно сейчас.</p>
+        </footer>
+      </section>
+    </main>
+
+    <p class="page-note">написано с любовью · только для Адель</p>
+  </div>
+
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="sr-only" id="srAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
